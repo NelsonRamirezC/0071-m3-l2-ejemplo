@@ -1,0 +1,46 @@
+@use '../abstracts/variables' as *;
+
+.btn {
+    border: none;
+    color: white;
+    background-color: $color-secondary;
+    padding: 12px 16px;
+    font-size: 16px;
+    cursor: pointer;
+
+    &:hover {
+        background-color: $color-secondary-hover;
+    }
+
+    &--primary {
+        background-color: $color-primary;
+        color: white;
+    }
+
+    &--primary:hover {
+        background-color: $color-primary-hover;
+    }
+
+    &--warning {
+        background-color: $color-warning;
+        color: white;
+    }
+
+    &--warning:hover {
+        background-color: $color-warning-hover;
+    }
+
+    &--danger {
+        background-color: $color-danger;
+        color: white;
+    }
+
+    &--danger:hover {
+        background-color: $color-danger-hover;
+    }
+
+    &:active {
+        transform: scale(0.90);
+    }
+
+}

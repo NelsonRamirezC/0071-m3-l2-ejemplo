@@ -1,0 +1,83 @@
+@use '../abstracts/variables' as *;
+
+$spacers: (
+    0: 0,
+    1: $space-xs,
+    2: $space-s,
+    3: $space-m,
+    4: $space-l,
+    5: $space-xl,
+    6: $space-xxl,
+);
+
+$margin-directions: (
+    "": "",
+    "t": "-top",
+    "b": "-bottom",
+    "l": "-left",
+    "r": "-right",
+    "x": ("-left",
+        "-right",
+    ),
+    "y": ("-top",
+        "-bottom",
+    ),
+);
+
+//MARGINS
+
+@each $size, $value in $spacers {
+
+    // m-0 ... m-5
+    .m-#{$size} {
+        margin: $value !important;
+    }
+
+    @each $key, $dir in $margin-directions {
+        @if $key !="" {
+            @if type-of($dir)=="list" {
+
+                // mx-*, my-*
+                .m#{$key}-#{$size} {
+                    @each $single-dir in $dir {
+                        margin#{$single-dir}: $value !important;
+                    }
+                }
+            }
+
+            @else {
+
+                // mt-*, mb-*, ml-*, mr-*
+                .m#{$key}-#{$size} {
+                    margin#{$dir}: $value !important;
+                }
+            }
+        }
+    }
+}
+
+//PADDINGS
+
+@each $size, $value in $spacers {
+    .p-#{$size} {
+        padding: $value !important;
+    }
+
+    @each $key, $dir in $margin-directions {
+        @if $key !="" {
+            @if type-of($dir)=="list" {
+                .p#{$key}-#{$size} {
+                    @each $single-dir in $dir {
+                        padding#{$single-dir}: $value !important;
+                    }
+                }
+            }
+
+            @else {
+                .p#{$key}-#{$size} {
+                    padding#{$dir}: $value !important;
+                }
+            }
+        }
+    }
+}
